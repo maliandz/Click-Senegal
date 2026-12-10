@@ -1,0 +1,26 @@
+DirectoryIndex index.html
+AddType image/webp .webp
+AddType image/svg+xml .svg
+
+# --- Maintenance mode ---------------------------------------------------
+# While the file ".maintenance" exists on the server, every visitor sees
+# maintenance.html (HTTP 503, so Google does not index it).
+# To put the site back online: delete ".maintenance" in GitHub and commit.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{DOCUMENT_ROOT}/.maintenance -f
+RewriteCond %{REQUEST_URI} !^/maintenance\.html$
+RewriteCond %{REQUEST_URI} !\.(webp|svg|png|jpg|css|js|woff2?)$ [NC]
+RewriteRule ^ - [R=503,L]
+</IfModule>
+ErrorDocument 503 /maintenance.html
+# ------------------------------------------------------------------------
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+</IfModule>
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/webp "access plus 1 month"
+ExpiresByType application/javascript "access plus 1 month"
+</IfModule>

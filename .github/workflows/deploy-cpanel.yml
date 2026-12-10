@@ -1,0 +1,33 @@
+# Sends the site to cPanel (public_html) on every push to main.
+# Needs ONE secret in GitHub > Settings > Secrets and variables > Actions:
+#   FTP_PASSWORD  the cPanel FTP password
+name: Deploy to cPanel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: cpanel-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload changed files by FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ftp.clicksenegal.com
+          username: clicksenegal37
+          port: 21
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          server-dir: ./public_html/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            README.md
