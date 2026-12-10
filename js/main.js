@@ -66,6 +66,10 @@ form.addEventListener('submit',e=>{e.preventDefault();
  const a=check('f-name',$('#f-name').value.trim().length>1,'Indiquez votre nom.');
  const b=check('f-email',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#f-email').value.trim()),'Saisissez une adresse e-mail valide, par exemple nom@exemple.com.');
  if(!(a&&b)){(a?$('#f-email'):$('#f-name')).focus();return;}
+ const v=id=>$('#'+id).value.trim(),sel=id=>{const o=$('#'+id);return o.options?o.options[o.selectedIndex].text:o.value;};
+ const wishes=$$('#wishes input:checked').map(i=>i.value).join(', ')||'-';
+ const body=['Nom : '+v('f-name'),'E-mail : '+v('f-email'),'Envies : '+wishes,'Période : '+sel('f-when'),'Voyageurs : '+sel('f-who'),'','Message :',v('f-msg')||'-'].join('\n');
+ location.href='mailto:mariame.seye@outlook.com?subject='+encodeURIComponent('Demande de voyage - '+v('f-name'))+'&body='+encodeURIComponent(body);
  $('#okName').textContent=$('#f-name').value.trim().split(' ')[0];
  lastSend=Date.now();[...form.children].forEach(c=>{if(c.id!=='ok')c.hidden=true});$('#ok').classList.add('show');$('#ok').focus();});
 $('#again').addEventListener('click',()=>{[...form.children].forEach(c=>c.hidden=false);$('#ok').classList.remove('show');$('#f-name').focus();});

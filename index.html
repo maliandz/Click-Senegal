@@ -24,7 +24,7 @@
 <meta name="twitter:description" content="Des séjours sur mesure au Sénégal, en français, italien ou anglais.">
 <meta name="twitter:image" content="https://clicksenegal.com/img/og.jpg">
 <link rel="preload" as="image" href="img/hero-saly.webp" fetchpriority="high">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TravelAgency","name":"Click Sénégal","url":"https://clicksenegal.com/","logo":"https://clicksenegal.com/favicon.svg","image":"https://clicksenegal.com/img/og.jpg","description":"Voyages sur mesure et thématiques au Sénégal.","address":{"@type":"PostalAddress","addressLocality":"Dakar","addressCountry":"SN"},"areaServed":"SN","availableLanguage":["fr","it","en"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TravelAgency","name":"Click Sénégal","url":"https://clicksenegal.com/","logo":"https://clicksenegal.com/favicon.svg","image":"https://clicksenegal.com/img/og.jpg","description":"Voyages sur mesure et thématiques au Sénégal.","address":{"@type":"PostalAddress","addressLocality":"Dakar","addressCountry":"SN"},"areaServed":"SN","availableLanguage":["fr","it","en"],"email":"mariame.seye@outlook.com"}</script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,7 +94,7 @@ h2{font-size:clamp(34px,4.6vw,52px)}
 .nav{position:fixed;inset:0 0 auto;z-index:40;color:#fff;transition:background .35s,color .35s,box-shadow .35s}
 .nav.solid{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
 .nav-row{display:flex;align-items:center;gap:28px;min-height:76px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 18px/.95 var(--serif)}
+.logo{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font:700 18px/.95 var(--serif)}
 .logo svg{width:26px;height:34px;fill:currentColor}
 .nav-links{display:flex;gap:4px;list-style:none;margin:0 0 0 12px;padding:0}
 .nav-links a{display:block;padding:10px 14px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:500;transition:background .2s}
@@ -250,7 +250,7 @@ footer{background:var(--deep);color:#DCEFF1}
 .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding-block:64px 40px}
 .foot h4{margin:0 0 14px;font:600 14px var(--sans);color:#fff}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.foot a{text-decoration:none;opacity:.85;display:inline-block;padding:6px 0}
+.foot a{text-decoration:none;opacity:.85;display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
 .foot a:hover{opacity:1;text-decoration:underline}
 .foot .logo{color:#fff}
 .foot p{opacity:.85;font-size:15px;margin-top:14px;max-width:32ch}
@@ -306,6 +306,7 @@ footer{background:var(--deep);color:#DCEFF1}
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
 <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 </defs></svg>
 
@@ -444,6 +445,7 @@ footer{background:var(--deep);color:#DCEFF1}
         <h2 class="split">Des moments <em>inoubliables</em> vous attendent</h2>
         <p class="lede rv">Dites-nous ce qui vous fait rêver. Un conseiller vous répond avec une première proposition d'itinéraire, sans engagement.</p>
         <div class="contact rv">
+          <div><svg class="ico"><use href="#i-mail"/></svg><a class="link" href="mailto:mariame.seye@outlook.com">mariame.seye@outlook.com</a></div>
           <div><svg class="ico"><use href="#i-globe"/></svg>clicksenegal.com</div>
           <div><svg class="ico"><use href="#i-pin"/></svg>Dakar, Sénégal</div>
           <div><svg class="ico"><use href="#i-chat"/></svg>Réponse en français, italien ou anglais</div>
@@ -467,13 +469,13 @@ footer{background:var(--deep);color:#DCEFF1}
         <div class="field"><label for="f-msg">Votre message <span class="opt">(facultatif)</span></label><textarea id="f-msg" name="msg" maxlength="1500" placeholder="Une destination, une fête à ne pas manquer, un budget…"></textarea></div>
         <div class="hp" aria-hidden="true"><label for="f-web">Ne pas remplir</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
         <div class="form-foot">
-          <span class="note">Aperçu : le formulaire n'envoie encore rien.</span>
+          <span class="note">Votre messagerie s'ouvre avec la demande prête à envoyer.</span>
           <button class="btn btn-primary" type="submit">Envoyer ma demande <svg class="ico"><use href="#i-arrow"/></svg></button>
         </div>
         <div class="ok" id="ok" role="status" tabindex="-1">
           <svg class="ico" style="width:32px;height:32px"><use href="#i-check"/></svg>
           <h3>Merci, <span id="okName"></span> !</h3>
-          <p>Votre demande est prête. Sur le site en ligne, elle sera envoyée à un conseiller qui vous répondra par e-mail.</p>
+          <p>Votre messagerie s'ouvre avec la demande déjà rédigée : il ne reste qu'à l'envoyer. Rien ne s'ouvre ? Écrivez-nous à <a class="link" href="mailto:mariame.seye@outlook.com">mariame.seye@outlook.com</a>.</p>
           <button class="link" type="button" id="again" style="background:none;border-left:0;border-right:0;border-top:0;color:inherit;cursor:pointer;justify-self:start">Modifier ma demande</button>
         </div>
       </form>
@@ -486,7 +488,7 @@ footer{background:var(--deep);color:#DCEFF1}
     <div><a class="logo" href="#top"><svg><use href="#mark"/></svg><span>Click<br>Sénégal</span></a><p>Voyages sur mesure et thématiques au Sénégal, entre Dakar, l'Italie et l'Europe.</p></div>
     <div><h4>Destinations</h4><ul><li><a href="#destinations" data-f="culture">Culture &amp; histoire</a></li><li><a href="#destinations" data-f="plage">Plages &amp; océan</a></li><li><a href="#destinations" data-f="nature">Nature &amp; oiseaux</a></li></ul></div>
     <div><h4>Click Sénégal</h4><ul><li><a href="#apropos">À propos</a></li><li><a href="#voyages">Voyages thématiques</a></li><li><a href="#etapes">Comment ça marche</a></li></ul></div>
-    <div><h4>Contact</h4><ul><li><a href="#planifier">Planifier mon voyage</a></li><li><span style="display:inline-block;padding:6px 0;opacity:.85">clicksenegal.com</span></li><li><span style="display:inline-block;padding:6px 0;opacity:.85">Dakar, Sénégal</span></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="#planifier">Planifier mon voyage</a></li><li><a href="mailto:mariame.seye@outlook.com">mariame.seye@outlook.com</a></li><li><span style="display:inline-block;padding:6px 0;opacity:.85">Dakar, Sénégal</span></li></ul></div>
   </div>
   <div class="wrap legal"><span>© 2026 Click Sénégal</span><span>Mentions légales · Confidentialité</span></div>
 </footer>
