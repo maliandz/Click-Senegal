@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /maintenance.html
+Disallow: /js/
+
+Sitemap: https://clicksenegal.com/sitemap.xml
