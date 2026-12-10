@@ -5,18 +5,18 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const DEST=[
- {id:'goree',t:'Île de Gorée',w:'Dakar',f:'culture',p:'dès 390 €',img:'goree-house',alt:"La Maison des Esclaves et son double escalier",d:"Une île sans voitures, ses maisons ocre et la Maison des Esclaves, lieu de mémoire classé à l'UNESCO.",l:['Traversée en chaloupe depuis Dakar','Visite guidée de la Maison des Esclaves','Déjeuner chez l\'habitant']},
- {id:'djoudj',t:'Parc du Djoudj',w:'Saint-Louis',f:'nature',p:'dès 520 €',img:'djoudj',alt:"Pélicans sur l'eau devant une pirogue",d:"L'un des plus grands sanctuaires d'oiseaux d'Afrique, avec ses pélicans et ses flamants de novembre à avril.",l:['Balade en pirogue au milieu des pélicans','Nuit à Saint-Louis, ville classée','Guide ornithologue francophone']},
- {id:'saly',t:'Saly',w:'Petite Côte',f:'plage',p:'dès 450 €',img:'saly-beach',alt:"Plage bordée de palmiers",d:"Sable fin, eau calme et soleil toute l'année : la plage idéale pour finir un voyage en douceur.",l:['Hôtel les pieds dans l\'eau','Excursion à la réserve de Bandia','Soirée musique et grillades']},
- {id:'mbour',t:'Mbour',w:'Petite Côte',f:'culture plage',p:'dès 410 €',img:'pirogues',alt:"Pirogues colorées sur la plage",d:"Le grand port de pêche artisanale : chaque fin d'après-midi, des centaines de pirogues rentrent au rivage.",l:['Arrivée des pirogues avec un pêcheur','Marché aux poissons','Atelier de peinture de pirogue']},
- {id:'goree-day',t:'Gorée à la journée',w:'Dakar',f:'culture',p:'dès 95 €',img:'goree-pier',alt:"Le port de l'île de Gorée",d:"Pour une escale à Dakar : une journée complète sur l'île avec un guide, sans vous soucier de rien.",l:['Prise en charge à l\'hôtel','Billets de chaloupe compris','Retour avant le coucher du soleil']}
+ {id:'goree',t:'Île de Gorée',w:'Dakar',f:'culture',img:'goree-house',alt:"La Maison des Esclaves et son double escalier",d:"Une île sans voitures, ses maisons ocre et la Maison des Esclaves, lieu de mémoire classé à l'UNESCO.",l:['Traversée en chaloupe depuis Dakar','Visite guidée de la Maison des Esclaves','Déjeuner chez l\'habitant']},
+ {id:'djoudj',t:'Parc du Djoudj',w:'Saint-Louis',f:'nature',img:'djoudj',alt:"Pélicans sur l'eau devant une pirogue",d:"L'un des plus grands sanctuaires d'oiseaux d'Afrique, avec ses pélicans et ses flamants de novembre à avril.",l:['Balade en pirogue au milieu des pélicans','Nuit à Saint-Louis, ville classée','Guide ornithologue francophone']},
+ {id:'saly',t:'Saly',w:'Petite Côte',f:'plage',img:'saly-beach',alt:"Plage bordée de palmiers",d:"Sable fin, eau calme et soleil toute l'année : la plage idéale pour finir un voyage en douceur.",l:['Hôtel les pieds dans l\'eau','Excursion à la réserve de Bandia','Soirée musique et grillades']},
+ {id:'mbour',t:'Mbour',w:'Petite Côte',f:'culture plage',img:'pirogues',alt:"Pirogues colorées sur la plage",d:"Le grand port de pêche artisanale : chaque fin d'après-midi, des centaines de pirogues rentrent au rivage.",l:['Arrivée des pirogues avec un pêcheur','Marché aux poissons','Atelier de peinture de pirogue']},
+ {id:'goree-day',t:'Gorée à la journée',w:'Dakar',f:'culture',img:'goree-pier',alt:"Le port de l'île de Gorée",d:"Pour une escale à Dakar : une journée complète sur l'île avec un guide, sans vous soucier de rien.",l:['Prise en charge à l\'hôtel','Billets de chaloupe compris','Retour avant le coucher du soleil']}
 ];
 const FILTERS=[['tous','Tout'],['culture','Culture & histoire'],['plage','Plages & océan'],['nature','Nature & oiseaux']];
 const WISHES=['Plages','Culture','Nature','Gastronomie','Festivals','Le Fouta','Mer et pêche'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-$('#rail').innerHTML=DEST.map(d=>`<button class="dest" type="button" data-id="${d.id}" data-f="${d.f}" aria-label="${esc(d.t)}, ${esc(d.w)}, ${esc(d.p)}">
- <img src="img/${d.img}.webp" alt="${esc(d.alt)}" loading="lazy"><span class="tag">${esc(d.p)}</span>
+$('#rail').innerHTML=DEST.map(d=>`<button class="dest" type="button" data-id="${d.id}" data-f="${d.f}" aria-label="${esc(d.t)}, ${esc(d.w)}">
+ <img src="img/${d.img}.webp" alt="${esc(d.alt)}" loading="lazy">
  <span class="meta"><h3>${esc(d.t)}</h3><span class="where"><svg class="ico" style="width:16px;height:16px"><use href="#i-pin"/></svg>${esc(d.w)}</span><span class="more">Voir le séjour <svg class="ico" style="width:16px;height:16px"><use href="#i-arrow"/></svg></span></span></button>`).join('');
 $('#filters').innerHTML=FILTERS.map(([k,v],i)=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${i===0}">${esc(v)}</button>`).join('');
 $('#wishes').innerHTML=WISHES.map((w,i)=>`<input type="checkbox" id="w${i}" name="wish" value="${esc(w)}"><label for="w${i}">${esc(w)}</label>`).join('');
@@ -45,7 +45,7 @@ rail.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd
 /* destination dialog */
 const dlg=$('#dlg');let cur=null;
 rail.addEventListener('click',e=>{const b=e.target.closest('.dest');if(!b)return;cur=DEST.find(d=>d.id===b.dataset.id);
- $('#dlgImg').src='img/'+cur.img+'.webp';$('#dlgImg').alt=cur.alt;$('#dlgWhere').textContent=cur.w;$('#dlgTitle').textContent=cur.t;$('#dlgText').textContent=cur.d;$('#dlgPrice').textContent=cur.p;
+ $('#dlgImg').src='img/'+cur.img+'.webp';$('#dlgImg').alt=cur.alt;$('#dlgWhere').textContent=cur.w;$('#dlgTitle').textContent=cur.t;$('#dlgText').textContent=cur.d;
  $('#dlgList').innerHTML=cur.l.map(x=>`<li>${esc(x)}</li>`).join('');
  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');});
 const closeDlg=()=>dlg.close?dlg.close():dlg.removeAttribute('open');
